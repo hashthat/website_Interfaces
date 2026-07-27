@@ -1,0 +1,111 @@
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+    /* https://stackoverflow.com/questions/11184117/transparent-css-background-color */
+    background-image:linear-gradient(to right, rgba(26,26,26,0.75), rgba(51,51,51,0.75)), url("backgroundImg2.png");
+    /* background-color:rgba(0, 0, 0, 0.3); */
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    /* purple seemed to be the most relaxing color as part of the theme, and still stands out against the background image, and the black container. */
+    color:rgb(102, 29, 197);
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+    min-height:100vh;
+
+}
+/* with a little help from Claude I was able to create an interesting
+logo that matched the buttons I created for the movie queue. */
+.logo{
+
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin:0 0 5px 0;
+    text-transform:uppercase;
+    text-shadow:0 0 20px rgba(214,40,40,0.5);
+
+}
+/* the icon is a play button to indicate a movie styled theme */
+.logo-icon{
+
+    display:inline-block;
+    color:#d62828;
+    font-size:0.6em;
+    margin-right:8px;
+    transform:translateY(-2px);
+
+}
+/* the color or the logo to match the buttons! */
+.logo-accent{
+
+    color:#d62828;
+
+}
+/* the plus sign is to indicate a premium subscription */
+.logo-plus{
+
+    color:#ff4040;
+    margin-left:2px;
+
+}
+/* the container is semi-transparent to allow the background image
+to stand out behind the users input within the movie queue. */
+.container{
+
+    width:600px;
+    height:700px;
+    text-align:center;
+    /* https://stackoverflow.com/questions/11184117/transparent-css-background-color */
+    background:rgba(0,0,0,0.25);
+    padding:30px;
+    border-radius:10px;
+    backdrop-filter:blur(4px);
+
+}
+/* the input field is styled to match the buttons and the logo. */
+input{
+
+    width:80%;
+    padding:10px;
+    font-size:18px;
+
+}
+/* the red buttons match the logo, red brings a little bit of excitement to the user */
+button{
+
+    margin:10px;
+    padding:10px 20px;
+    cursor:pointer;
+    background:#d62828;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+
+}
+/* the hover effect creates suspense when a new movie is about to be added to the queue, or if the queue gets cleared. */
+button:hover{
+
+    background:#ff4040;
+
+}
+/* the membership section indicates how many movies are in the list of favorites! */
+.membership{
+
+    margin:20px;
+    font-size:20px;
+
+}
+/* the movie list is the area where the user can see the movies they have added to the queue! */
+#movieList{
+
+    text-align:left;
+    background:#222;
+    padding:20px;
+    min-height:150px;
+    border-radius:10px;
+
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeFlix+</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="logo">
+        <span class="logo-icon">&#9654;</span>Home<span class="logo-accent">Flix</span><span class="logo-plus">+</span>
+    </h1>
+    <h3>Premium Home Theater Subscription</h3>
+    <!-- the idea is to have a movie queue were the user can add their favorite movies to watch later. As part of the subscription there would be
+    a limit to how many movies can be added as part of their monthly subscription. That part of the plan depends on the subscription.
+    But the idea is to have a movie queue with quality features for custome home theatres, or for theatres that promote local independent films. -->
+    <div class="membership"> <!-- the type of membership would be the type of use case. Hopefully as part of the software there would be indie film festival contracts
+                             Where the indie film festival would have a subscription to the software and the software would be used to promote the indie film festival,
+                             for the indie fest conasuers! -->
+        Movies in Queue:
+        <span id="movieCount">0</span>
+    </div>
+
+    <input
+        type="text"
+        id="movieInput"
+        placeholder="Enter a movie title">
+
+    <button onclick="addMovie()">Add Movie</button> <!-- simple button to add the movie to the queue; addMovie() -->
+
+    <button onclick="displayMovies()"> <!-- simple button to display the movies in the queue; displayMovies() -->
+        Display Queue
+    </button>
+
+    <button onclick="resetQueue()"> <!-- simple button to reset the movie queue; resetQueue() -->
+        Reset Queue
+    </button>
+
+    <hr>
+
+    <h2>Your Movie Queue</h2>
+
+    <div id="movieList">
+        No movies added yet.
+    </div>
+
+</div>
+
+<script src="script.js"></script> <!-- script.js is the JavaScript file that contains the functions to add, display, and reset the movie queue. -->
+
+</body>
+</html>
