@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Games in JavaScript</title>
+    <!-- https://www.geeksforgeeks.org/javascript/creating-a-chessboard-pattern-with-javascript-and-dom/ -->
+    <!-- This is a simple chessboard. I went with inline CSS mainly because it is simple. I used geeks for geeks as a reference to create the board, but I changed
+     the boards color to help make the pieces visible, while also making the board larger. Also, the Container serves as the parameters of the created chess board
+     through a javascript function. This way it makes the board dynamic and more interactive than just the static board.-->
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        #gameBoard {
+            margin: 30px auto;
+            border-collapse: collapse;
+        }
+
+        .cell {
+            height: 50px;
+            width: 50px;
+            border: 1px solid rgb(228, 253, 0);
+            font-size: 32px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .blackcell {
+            background-color: #db2d2d;
+        }
+
+        .whitecell {
+            background-color: rgb(40, 202, 189);
+        }
+
+        .selected {
+            outline: 4px solid gold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Board Game</h1>
+
+    <p id="turnDisplay">Current Turn: White</p>
+
+    <div id="boardContainer"></div>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
