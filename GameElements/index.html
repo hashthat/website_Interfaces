@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Characters</title>
+    <link rel="stylesheet" href="elements.css"> 
+    <!-- elements.css includes the styling for the game character creator form and the output for displaying
+     the created characters as part of the user input. I trid to make the for simple, legible and clean. -->
+</head>
+<body>
+<main>
+    <form id="characterForm">
+        <!-- The character form is the user input section to create their Gaming Characters.
+         this might be a log of characters as an existing gamer which is why I placed the section
+         for the player name, the game the player can be found in (this also can be fictitious!), while
+         keeping a log of game rank and favorite games played given a player of these games would be
+         more than likly listing their favorite played games anyways :) -->
+    <header>
+        <h1>Game Character Creator</h1>
+    </header>
+    <div>
+        <label for="game">Game Name:</label>
+        <input type="text" id="game" name="game" required>
+    </div>
+    <div>
+        <label for="character">Character Name:</label>
+        <input type="text" id="character" name="character" required>
+    </div>
+    <div>
+        <label for="class">Game Class:</label>
+        <input type="text" id="class" name="class" required>
+    </div>
+    <div>
+        <label for="weapons">Weapons:</label>
+        <input type="text" id="weapons" name="weapons" required>
+    </div>
+    <!-- I was thinking about adding the strength attribute, but went against it.
+     this would be a clever side to character development if someone were to actually create 
+     new characters to a game that might give this option before playing, or if someone wanted 
+     to brainstorm on ideas for creating characters to a non-existing game, having a characters 
+     strength would be something to think about as part of the agility of the player and game mechanics. -->
+    <!--div>
+        <label for="strength">Strength:</label>
+        <input type="number" id="strength" name="strength" min="0" max="100" required>
+    </div-->
+
+    <div> <!-- Skill Level is something I added originally for the player, it is up to their own interpretation
+        as I gave it some thought from my own experience, Ranking was better suited. I kept the attribute name
+        as part of the code base, but changed the expression for what the user sees in the webpage.
+        I figured bragging rights for ranking would be a nice touch.-->
+        <label for="skillLevel">Ranking:</label>
+        <input type="number" id="skillLevel" name="skillLevel" min="1" max="1000" required>
+    </div>
+
+    <div> <!-- The Submit button processes the function "createCharacter", basically a print function to display the input
+        from the user and all their bragging rights to the game.-->
+        <input type="submit" onclick="createCharacter(event);" value="Add Character">
+    </div>
+
+    <p>Winner Winner Chicken Dinner</p> <!-- this is a quote straight from PUBG mobile. It was kind of a fun touch given
+    I created this webpage in light of the gaming world. -->
+</form>
+
+    <div id="characterOutput">
+        <h3>Character List:</h3>
+        <ul id="characterList"></ul> <!-- The character list is the output of the users created characters as they fill out the form. -->
+    </div>
+    <script src="elements.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+body{
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("CoolSkyrimLogo.png");
+    /* The CoolSkyrimLogo is actually something inspired by gaming in the light
+    of creating a cool tattoo for a gaming enthusiast. But, it was so cool that I
+    made it a background image. */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: rgb(248, 245, 245);
+}
+
+header, main{
+    text-align: center;
+}
+
+.red{
+    color: rgb(238, 39, 39);
+}
+
+form, /* with a little help from claude I created an example of a transparent boarder
+      that way the user can view the input and the output of the game characters
+      in the form as the user creates their character list.
+      Then using the references below I was able to create a semi-transparent form with the added background image.
+      The background image is a Skyrim Logo that I created for gaming enthusiasts. 
+      
+      references to a transparent form with a background image: 
+      https://codingartistweb.com/2024/09/transparent-form-with-html-css/
+      https://www.w3schools.com/css/css_image_transparency.asp */
+#characterOutput {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 2px solid purple; /* I chose the border color to be purple. It's the best but matches the background image */
+    border-radius: 10px;
+    background-color: rgba(73, 70, 70, 0.55); /* I changed the background color of the semi-transparent form from the
+    darkest black to more of a grey to help match the transparency to have just enough contrast to the background image
+    and the form */
+}
+
+#characterList {
+    list-style-position: inside;
+    text-align: left;
+}
+
+#characterList li { /* I needed some seperation between the input fields to the output list of the created characters. */
+    margin: 8px 0;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#characterList li:last-child {
+    border-bottom: none;
+}
+
+label{
+    display: inline-block;
+    margin: 10px;
+    font-weight: bold;
+}
+
+input{
+    border-radius: 5px;
+    padding: 8px;
+}
+
+input[type="number"]{
+    width: 50px;
+}     
+
+/* the submit button is blue with a large font size. I wanted to make it stand out as part of the form */
+input[type="submit"]{
+    background-color: rgb(45, 169, 211);
+    color: white;
+    font-size: large;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+form div{
+    margin: 10px;
+    text-align: center;
+}
+
+textarea{
+    width: 250px;
+    height: 150px;
+}
