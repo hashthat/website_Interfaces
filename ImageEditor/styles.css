@@ -1,0 +1,192 @@
+/* This is the body of the webpage
+the goal was to have a webpage that allows
+the user to resize an image. I actually ran into
+this when trying to load an image in for one of my
+profiles and it was too large! all the websites
+online tried to charge me a fee, or I needed some type of
+membership. I'm sure there was something I had locally but
+that is what gave me the idea for this project! The first
+CSS element is the body of the webpage. */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+}
+
+
+/* this is the main conatainer. For all of the features within the resizing application
+this is what contains the different parts of the re-sizing feature. but also
+it helps with presentation and keeping the application in order. */
+.container {
+    max-width: 700px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+/* any h1 elements */
+h1 {
+    margin-top: 0;
+}
+
+
+/* the drop zone image. This centers the image within the zone to align with the border (centere)
+the border is green, dashed when the cursor or image is not hovering over the box. I set the box
+to be a width and height of 650px to set nicely within the canvas. I'd love to eventually work more
+on the quality of the image after it is resized, which would require a second page for the project.
+toatally doable! */
+.drop-zone {
+    width: 650px;
+    height: 650px;
+    margin: 20px auto;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Quicksand", Arial, sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999999;
+    background-color: #fafafa;
+    border: 4px dashed #009578;
+    border-radius: 15px;
+    transition: 0.2s;
+}
+
+.drop-zone:hover {
+    background-color: #f2f2f2;
+}
+/* the border changes as the event listener recognizes the user has hovered the cursor or image over the green box. that way the area catches the drop */
+.drop-zone--over {
+    border-style: solid;
+    background-color: #eeeeee;
+}
+
+/* user input/image -- the image naturally displays inside the browser, I just wanted to keep it inside of the green box to take out any confusion or clutter */
+.drop-zone__input {
+    display: none;
+}
+
+/* The drop zone thumbnail. This is the image the user chose to drag and drop into the green box. */
+.drop-zone__thumb {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #cccccc;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* The dropzone thumbnail. This helps with the image display when it has been dragged and dropped into the green box */
+.drop-zone__thumb::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 5px 0;
+    color: white;
+    background: rgba(0, 0, 0, 0.75);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* the controls for the application and the newly updated/uploaded image.*/
+.controls {
+    margin-top: 25px;
+}
+/* The control group syncronizes the adjustable parts of the width and height of the image. */
+.control-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+/* the label(s) for the different sections of the webpage */
+label {
+    display: inline-block;
+    width: 130px;
+    text-align: right;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+
+/* this is the input of the webpage to adjust the width and heigh (display) */
+
+input, select {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+
+input[type="number"] {
+    width: 120px;
+}
+
+select {
+    min-width: 138px;
+}
+
+
+/* The Quality group is the display. originally instead of the size being adjusted it was the quality of the photo. 
+I reframed the sequence to adjust the size of the image for the ease of use */
+
+#qualityGroup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The buttons in the application and their presented features. */
+button {
+    padding: 10px 20px;
+    margin: 10px 5px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #999;
+    border-radius: 5px;
+    background-color: #f4f4f4;
+}
+
+button:hover {
+    background-color: #e4e4e4;
+}
+
+button:active {
+    background-color: #d4d4d4;
+}
+
+
+/* This is the image preview during the phase of resizing the image*/
+
+#preview {
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    display: none;
+}
+
+#imageInfo {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* The canvas for the image preview during the resizing phase of the application*/
+
+canvas {
+    display: none;
+}

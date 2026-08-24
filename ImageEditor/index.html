@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Editor</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <h1>Resize Image Tool</h1>
+        <p>Select an Image and change the dimensions, then download your formatted image</p>
+        <!--form action="#" method="post" enctype="multipart/form-data"-->
+
+        <div class="drop-zone">
+            <span class="drop-zone__prompt">Drop your image here</span>
+            <input type="file" name="imageInput" id="imageInput" class="drop-zone__input" accept="image/*">
+
+        </div>
+        <!--/input type="file" name="image" id="imageInput" accept="image/*" style="display: none;"-->
+        <!--div class="control-group">
+            <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+            >
+        </div-->
+        <!--img id="preview" alt="Image preview"-->
+        <!-- this is the class for resizing the image width and height -->
+        <div class="controls">
+            <div class="control-group">
+
+                <label for="widthInput">
+                    Width:
+                </label>
+
+                <input
+                type="number"
+                id="widthInput"
+                min="1"
+                >
+
+            </div>
+            <!-- this is the class for resizing the image width and height -->
+            <div class="control-group">
+                <label for="heightInput">
+                    Height:
+                </label>
+
+                <input
+                type="number"
+                id="heightInput"
+                min="1"
+                >
+            </div>
+
+            <div class="control-group">
+                <label for="aspectRatio">
+                Lock Ratio:
+                </label>
+
+                <input
+                type="checkbox"
+                id="aspectRatio"
+                checked
+                >
+            </div>
+            <!-- selecting the format so the user can download the resized image! this is also apart of the control-group -->
+            <div class="control-group">
+                <label for="formatSelect">
+                    Format:
+                </label>
+
+                <select id="formatSelect">
+                    <option value="image/jpeg">
+                        JPEG
+                    </option>
+
+                    <option value="image/png">
+                        PNG
+                    </option>
+
+                    <option value="image/webp">
+                        WebP
+                    </option>
+                </select>
+            </div>
+            <div
+                class="control-group"
+                id="sizeGroup"
+            >
+                <!-- this displays the image size within the browser. -->
+                <label for="sizeInput">
+                    Size:
+                </label>
+
+                <input
+                    type="range"
+                    id="sizeInput"
+                    min="10"
+                    max="100"
+                    value="100"
+                >
+                <!-- starts with the image size at 100% I decided to resize the image down vs making the image any bigger given that's usually the needed case.-->
+                <span id="sizeValue">
+                    100%
+                </span>
+
+            </div>
+
+
+            <div>
+                <!-- once the image size is created in the sinzInput, the user can click the button to display what they are about to download.-->
+                <button id="resizeButton">
+                    Resize Image
+                </button>
+                <!-- The Download button -->
+                <button
+                    id="downloadButton"
+                    disabled
+                >
+                    Download
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- The Canvas performs the resizing aspect of the Image for the User -->
+
+        <canvas id="canvas"></canvas>
+
+        <div id="imageInfo">
+            No Image Selected
+        </div>
+
+        <h2>Resized Preview</h2>
+
+        <img
+            id="resizedPreview"
+            alt="Resized image preview"
+            style="max-width: 100%; display: none;"
+        >
+
+    </div>
+    <!-- the javascript logic behind the html -->
+    <script src="./script.js"></script>
+</body>
+</html>
